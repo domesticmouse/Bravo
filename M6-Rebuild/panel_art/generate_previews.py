@@ -535,8 +535,8 @@ def render_shared_zone_silks(
     for u_ref in ("U1", "U3", "U5", "U7", "U2", "U4", "U6", "U8"):
         fp = fps_by_ref[u_ref]
         ux, uy = fp["x"], fp["y"]
-        rx = 21.15 if u_ref == "U5" else ux
-        ry = 45.00 if u_ref == "U5" else (uy - 4.45)
+        rx = ux
+        ry = uy - 4.45
         out.append(text_el(rx, ry, u_ref, 1.55, C_WHITE, font="DIN Alternate"))
 
     # Stacking header brutalist flank tags
