@@ -6,26 +6,26 @@
 |---|---|---|---|
 | MCU package | `PY32F071R1BU6TR` (QFN-64) | `PY32F071C1BU6` (QFN-48) | `PY32F071C1BU6` (QFN-48) |
 | Board macro | `ARDUINO_BRAVO_M7` | `ARDUINO_MICROPETAL_UNO_R3` | `ARDUINO_MICROPETAL_UNO_R1` |
-| `NUM_NATIVE_PINS` | `45` (`0–44`) | `25` (`0–24`) | `24` (`0–23`) |
-| `NUM_DIGITAL_PINS` | `77` (`0–44` native + `45–76` `MCP23S17`) | `25` (`0–24`) | `24` (`0–23`) |
+| `NUM_NATIVE_PINS` | `46` (`0–45`) | `25` (`0–24`) | `24` (`0–23`) |
+| `NUM_DIGITAL_PINS` | `78` (`0–45` native + `46–77` `MCP23S17`) | `25` (`0–24`) | `24` (`0–23`) |
 | `LED_BUILTIN` | `44` (`PF9`, active-LOW) | `13` (`PB13`, active-LOW) | `13` (`PB13`, active-LOW) |
 | `BUTTON_BUILTIN` | `43` (`PF7` / `SW701`, **active-HIGH**) | `24` (`PA8` / `SW1`, active-LOW) | `12` (`PB14` / `SW1`, active-LOW) |
 | Default system clock | `72 MHz` (`24 MHz` `Y1` HSE × `PLL ×3`) | `48 MHz` (`24 MHz` `Y1` HSE × `PLL ×2`, USB-ready) | `8 MHz` internal HSI (no clock menu) |
-| Hardware PWM / ADC / DAC | Disabled (`NUM_ANALOG_INPUTS = 0`) | 8 PWM (`D3–D9, D11`), 8 ADC, 2 DAC | 7 PWM (`D3–D7, D9, D11`), 8 ADC, 2 DAC |
-| `tone()` frequency range | `8–50,000 Hz` (native pins `0–44`) | `8–20,000 Hz` | `8–20,000 Hz` |
+| Hardware PWM / ADC / DAC | 1 PWM (`BRAVO_LED_NOE` / `PB8` `TIM16_CH1`); ADC / DAC disabled (`NUM_ANALOG_INPUTS = 0`) | 8 PWM (`D3–D9, D11`), 8 ADC, 2 DAC | 7 PWM (`D3–D7, D9, D11`), 8 ADC, 2 DAC |
+| `tone()` frequency range | `8–50,000 Hz` (native pins `0–45`) | `8–20,000 Hz` | `8–20,000 Hz` |
 | Logic voltage | Fixed `+5V` | Fixed `+5V` | Jumper-selected (`+5V` or `+3V3`) |
 
 ---
 
-## Bravo M7 pinout (0–76)
+## Bravo M7 pinout (0–77)
 
-### Native `U1` (`PY32F071R1BU6TR`) pins (`0–44`)
+### Native `U1` (`PY32F071R1BU6TR`) pins (`0–45`)
 
 | Pin | MCU | `BravoM7.h` Name | Schematic Net | Notes |
 |---|---|---|---|---|
-| 0 | `PB0` | — (`PIN_SERIAL_RX`) | `MCU_UART_RX` | `USART3` RX via `CH340N` (`R28 = 1 kΩ`) |
+| 0 | `PB0` | — (`PIN_SERIAL_RX`) | `MCU_UART_RX` | `USART3` RX via `CH340N` (`R27 = 1 kΩ`) |
 | 1 | `PB1` | `BRAVO_NAO` | `#AO` | Active-LOW Register A output enable |
-| 2 | `PB2` | — (`PIN_SERIAL_TX`) | `MCU_UART_TX` | `USART3` TX via `CH340N` (`R27 = 1 kΩ`) |
+| 2 | `PB2` | — (`PIN_SERIAL_TX`) | `MCU_UART_TX` | `USART3` TX via `CH340N` (`R28 = 1 kΩ`) |
 | 3 | `PB3` | `BRAVO_NBI` | `#BI` | Active-LOW Register B input enable |
 | 4 | `PB4` | `BRAVO_NBO` | `#BO` | Active-LOW Register B output enable |
 | 5 | `PB10` | — (`BRAVO_PIN_MCP_CS_ADD`) | `SPI_CS_ADD` | Core-internal `U11` (`MCP23S17`, `0b001`) `/CS` |
@@ -68,24 +68,25 @@
 | 42 | `PF6` | `BRAVO_CLK_OUT` | `CLK_OUT` | Drives `CLK` bus via `R33` (`330 Ω`) |
 | 43 | `PF7` | `BRAVO_MANUAL_CLK` (`BUTTON_BUILTIN`) | `MANUAL_CLK` | `SW701` active-HIGH (`R701 = 10 kΩ` pull-down, `C36 = 100 nF`) |
 | 44 | `PF9` | `LED_BUILTIN` | `LED_STATUS` | `D2` green LED, active-LOW (`R9 = 2.2 kΩ` to `+5V`) |
+| 45 | `PB8` | `BRAVO_LED_NOE` | `MCU_LED_NOE` | M6 active-LOW LED dimmer (`TIM16_CH1 AF2` PWM via `R35 = 220 Ω` → `H702.21 LED_NOE`) |
 
-*Omitted native pins:* `PA11`/`PA12` (USB-HID ROM ISP), `PA13`/`PA14` (SWD `J1`), `PB5–PB9` (NC), `PF0`/`PF1` (`24 MHz` HSE `Y1`), `PF2` (`NRST` / `SW2`), `PF8` (`BOOT0` / `SW3`).
+*Omitted native pins:* `PA11`/`PA12` (USB-HID ROM ISP), `PA13`/`PA14` (SWD `J1`), `PB5–PB7`, `PB9` (NC), `PF0`/`PF1` (`24 MHz` HSE `Y1`), `PF2` (`NRST` / `SW2`), `PF8` (`BOOT0` / `SW3`).
 
-### Virtual `MCP23S17` `SPI2` Expander Pins (`45–76`)
+### Virtual `MCP23S17` `SPI2` Expander Pins (`46–77`)
 
 | Pin Range | Chip / Port | `BravoM7.h` Names | Schematic Nets |
 |---|---|---|---|
-| `45–52` | `U10` (`0b000`, `CS=PB12`) `GPA0–7` | `BRAVO_A0..BRAVO_A7` (`BRAVO_A[8]`) | `A0..A7` |
-| `53–60` | `U10` (`0b000`, `CS=PB12`) `GPB0–7` | `BRAVO_B0..BRAVO_B7` (`BRAVO_B[8]`) | `B0..B7` |
-| `61–68` | `U11` (`0b001`, `CS=PB10`) `GPA0–7` | `BRAVO_ADD0..BRAVO_ADD7` (`BRAVO_ADD[0..7]`) | `ADD0..ADD7` |
-| `69–76` | `U11` (`0b001`, `CS=PB10`) `GPB0–7` | `BRAVO_ADD8..BRAVO_ADD15` (`BRAVO_ADD[8..15]`) | `ADD8..ADD15` |
+| `46–53` | `U10` (`0b000`, `CS=PB12`) `GPA0–7` | `BRAVO_A0..BRAVO_A7` (`BRAVO_A[8]`) | `A0..A7` |
+| `54–61` | `U10` (`0b000`, `CS=PB12`) `GPB0–7` | `BRAVO_B0..BRAVO_B7` (`BRAVO_B[8]`) | `B0..B7` |
+| `62–69` | `U11` (`0b001`, `CS=PB10`) `GPA0–7` | `BRAVO_ADD0..BRAVO_ADD7` (`BRAVO_ADD[0..7]`) | `ADD0..ADD7` |
+| `70–77` | `U11` (`0b001`, `CS=PB10`) `GPB0–7` | `BRAVO_ADD8..BRAVO_ADD15` (`BRAVO_ADD[8..15]`) | `ADD8..ADD15` |
 
 ### Bravo M7 Clock, `SPI2` & Virtual Expander Semantics
 
 - **Clock menu (`72` default / `48` / `24` / `8 MHz`):** Identical `24 MHz` HSE PLL tree and `8 MHz` HSI fallback as Uno R3, defaulting to `72 MHz` (`FLASH_LATENCY_2`) since `Serial` uses `CH340N`/`USART3` rather than application `USBD`.
 - **Adaptive `SPI2` (`≤ 10 MHz`):** `initVariant()` pulses `MCP_NRST` (`PB11`) LOW `20 µs`, waits `100 µs`, configures `SPI2` Master Mode 0 (`SPI_NSS_SOFT`) using `HAL_RCC_GetPCLK1Freq()` (`9 MHz @ 72`, `6 MHz @ 48`, `6 MHz @ 24`, `4 MHz @ 8 MHz`), writes `IOCON (0x0A) = 0x08` (`HAEN=1, BANK=0, SEQOP=0`) to both `U10` and `U11` via opcode `0x40`, and verifies readback via `0x41`/`0x43` (`bravoMcpHealthy()`).
-- **Shadow-coherent `MCP23S17` API:** `pinMode`/`digitalWrite` on `45–76` write through only when shadow registers (`iodir`, `gppu`, `olat`) change; `digitalRead` always performs a live `GPIOA`/`GPIOB` read. Unsupported `INPUT_PULLDOWN` degrades safely to `INPUT` and `OUTPUT_OPENDRAIN` degrades to `OUTPUT`. `boardAlternate`, `attachInterrupt`, `detachInterrupt`, and `tone` return as safe no-ops on `p >= 45`. Fast 8-bit/16-bit port helpers (`bravoMcpSetPortDir*`, `bravoMcpWritePort*`, `bravoMcpReadPort*`, and `BravoM7.h` `bravoSet*/Write*/Read*`) share the same shadow state.
-- **Intentional omissions on `bravo_m7`:** Bare `A0..A7`, `SDA`/`SCL`, `SS`/`MOSI`/`MISO`/`SCK`, hardware PWM, ADC, and DAC are omitted so user sketches cannot collide with `BRAVO_A0..A7` or disturb the internal `SPI2` expander bus. `tone()` supports `8–50,000 Hz` on native pins (`0–44`) so `Bravo_Part11_UART_TX` can drive `38,400 Hz` (`38,461.5 Hz` actual, `+0.16%`).
+- **Shadow-coherent `MCP23S17` API:** `pinMode`/`digitalWrite` on `46–77` write through only when shadow registers (`iodir`, `gppu`, `olat`) change; `digitalRead` always performs a live `GPIOA`/`GPIOB` read. Unsupported `INPUT_PULLDOWN` degrades safely to `INPUT` and `OUTPUT_OPENDRAIN` degrades to `OUTPUT`. `boardAlternate`, `attachInterrupt`, `detachInterrupt`, and `tone` return as safe no-ops on `p >= 46`. Fast 8-bit/16-bit port helpers (`bravoMcpSetPortDir*`, `bravoMcpWritePort*`, `bravoMcpReadPort*`, and `BravoM7.h` `bravoSet*/Write*/Read*`) share the same shadow state.
+- **Intentional omissions on `bravo_m7`:** Bare `A0..A7`, `SDA`/`SCL`, `SS`/`MOSI`/`MISO`/`SCK`, general-purpose hardware PWM (except `BRAVO_LED_NOE`), ADC, and DAC are omitted so user sketches cannot collide with `BRAVO_A0..A7` or disturb the internal `SPI2` expander bus. `tone()` supports `8–50,000 Hz` on native pins (`0–45`) so `Bravo_Part11_UART_TX` can drive `38,400 Hz` (`38,461.5 Hz` actual, `+0.16%`).
 
 ---
 

@@ -24,7 +24,7 @@ Schematic PDF: [`bravo_m7.pdf`](bravo_m7.pdf)
 | **Board Thickness** | `1.6 mm` |
 | **Board Dimensions** | `139.70 × 104.14 mm` (`139.70 × 91.44 mm` stack + `64.00 × 12.70 mm` bottom tab) |
 | **PCBA Type** | **Standard PCBA** (required for `0.4 mm` pitch `PY32F071R1BU6TR` QFN-64) |
-| **Assembly Side** | **Top Side Only (`F.Cu`)** — 82 populated SMT parts, 0 bottom-side SMT parts |
+| **Assembly Side** | **Top Side Only (`F.Cu`)** — 83 populated SMT parts, 0 bottom-side SMT parts |
 | **Soldermask / Silkscreen** | Matte Black or Green / White (5×5 mm JLCPCB QR placeholder reserved on `B.SilkS`) |
 
 ### Production Upload Package (`production/`)
@@ -32,8 +32,8 @@ Schematic PDF: [`bravo_m7.pdf`](bravo_m7.pdf)
 | File | Purpose |
 | :--- | :--- |
 | [`production/Bravo_M7_gerbers.zip`](production/Bravo_M7_gerbers.zip) | 9 Protel Gerbers (`F/B.Cu`, `F/B.Paste`, `F/B.SilkS`, `F/B.Mask`, `Edge.Cuts`) + Excellon PTH/NPTH drills & maps |
-| [`production/bom.csv`](production/bom.csv) | JLCPCB SMT BOM — 39 rows, 36 unique LCSC part numbers, 82 SMT placements (DNP & Manual THT excluded) |
-| [`production/cpl.csv`](production/cpl.csv) | JLCPCB Pick-and-Place CPL — strict `82/82` 1:1 parity with `bom.csv`, 100% `Top` layer, verified Pin-1 rotations & `J2` centroid shift |
+| [`production/bom.csv`](production/bom.csv) | JLCPCB SMT BOM — 39 rows, 36 unique LCSC part numbers, 83 SMT placements (DNP & Manual THT excluded) |
+| [`production/cpl.csv`](production/cpl.csv) | JLCPCB Pick-and-Place CPL — strict `83/83` 1:1 parity with `bom.csv`, 100% `Top` layer, verified Pin-1 rotations & `J2` centroid shift |
 | [`production/netlist.ipc`](production/netlist.ipc) | IPC-D-356 bare-board electrical test netlist |
 
 ---
