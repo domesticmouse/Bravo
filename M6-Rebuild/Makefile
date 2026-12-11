@@ -153,7 +153,7 @@ $(IMAGES_DIR)/top-populated.png: $(PCB)
 	trap 'rm -rf "$$tmpcfg"' EXIT; \
 	mkdir -p "$$tmpcfg/cache"; \
 	HOME="$$tmpcfg" KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_CACHE_HOME="$$tmpcfg/cache" XDG_DATA_HOME="$(XDG_DATA_HOME)" \
-		"$(KICAD_CLI)" pcb render --side top --width 1600 --height 1200 --quality high --preset follow_pcb_editor $(RENDER_3D_VAR) -o $@ $(PCB)
+		"$(KICAD_CLI)" pcb render --side top --width 1600 --height 1200 --quality high --preset follow_plot_settings --use-board-stackup-colors $(RENDER_3D_VAR) -o $@ $(PCB)
 
 $(IMAGES_DIR)/top-unpopulated.png: $(PCB)
 	mkdir -p $(IMAGES_DIR)
@@ -162,7 +162,7 @@ $(IMAGES_DIR)/top-unpopulated.png: $(PCB)
 	trap 'rm -rf "$$tmpcfg"' EXIT; \
 	mkdir -p "$$tmpcfg/no3d" "$$tmpcfg/cache"; \
 	HOME="$$tmpcfg" KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_CACHE_HOME="$$tmpcfg/cache" XDG_DATA_HOME="$(XDG_DATA_HOME)" \
-		"$(KICAD_CLI)" pcb render --side top --width 1600 --height 1200 --quality high --preset follow_pcb_editor -D KICAD10_3DMODEL_DIR="$$tmpcfg/no3d" -o $@ $(PCB)
+		"$(KICAD_CLI)" pcb render --side top --width 1600 --height 1200 --quality high --preset follow_plot_settings --use-board-stackup-colors -D KICAD10_3DMODEL_DIR="$$tmpcfg/no3d" -o $@ $(PCB)
 
 $(IMAGES_DIR)/bottom.png: $(PCB)
 	mkdir -p $(IMAGES_DIR)
@@ -171,7 +171,7 @@ $(IMAGES_DIR)/bottom.png: $(PCB)
 	trap 'rm -rf "$$tmpcfg"' EXIT; \
 	mkdir -p "$$tmpcfg/no3d" "$$tmpcfg/cache"; \
 	HOME="$$tmpcfg" KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_CACHE_HOME="$$tmpcfg/cache" XDG_DATA_HOME="$(XDG_DATA_HOME)" \
-		"$(KICAD_CLI)" pcb render --side bottom --width 1600 --height 1200 --quality high --preset follow_pcb_editor -D KICAD10_3DMODEL_DIR="$$tmpcfg/no3d" -o $@ $(PCB)
+		"$(KICAD_CLI)" pcb render --side bottom --width 1600 --height 1200 --quality high --preset follow_plot_settings --use-board-stackup-colors -D KICAD10_3DMODEL_DIR="$$tmpcfg/no3d" -o $@ $(PCB)
 
 renders: images
 	XDG_DATA_HOME="$(XDG_DATA_HOME)" "$(KICAD_CLI)" sch export pdf -o $(BOARD).pdf $(SCH)
