@@ -358,6 +358,94 @@ def _verify_mechanical_geometry(footprints: dict[str, pcbnew.FOOTPRINT]) -> None
             assert abs(pcbnew.ToMM(pad.GetDrillSize().x) - 1.00) < 0.02
 
 
+def _move_headers_to_bottom(footprints: dict[str, pcbnew.FOOTPRINT]) -> None:
+    """Move H601/H602 silkscreen, courtyard, fab, and 3D models to the bottom side.
+
+    M6 sits at the top of the Bravo stack so its 2x20 stacking headers mount
+    underneath the board. Moving only the non-pad graphics and 3D model keeps
+    every physical pin-1/pin-2 pad coordinate identical (no bus mirroring).
+    """
+    layer_map = {
+        pcbnew.F_SilkS: pcbnew.B_SilkS,
+        pcbnew.F_CrtYd: pcbnew.B_CrtYd,
+        pcbnew.F_Fab: pcbnew.B_Fab,
+    }
+    for ref in ("H601", "H602"):
+        fp = footprints[ref]
+        for gi in fp.GraphicalItems():
+            dst = layer_map.get(gi.GetLayer())
+            if dst is not None:
+                gi.SetLayer(dst)
+                if hasattr(gi, "SetMirrored"):
+                    gi.SetMirrored(True)
+        for field in (fp.Reference(), fp.Value()):
+            field.SetLayer(pcbnew.B_Fab)
+            field.SetMirrored(True)
+            field.SetVisible(False)
+        for idx in range(len(fp.Models())):
+            model = fp.Models()[idx]
+            model.m_Rotation.y = 180.0
+            model.m_Offset.x = 2.54
+            model.m_Offset.z = -1.6
+
+
+def _add_bottom_header_pin_labels(
+    board: pcbnew.BOARD, footprints: dict[str, pcbnew.FOOTPRINT]
+) -> int:
+    """Add B.SilkS header titles and signal labels for all connected H601/H602 pins."""
+    count = 0
+    for ref, title in (("H601", "H601 LH"), ("H602", "H602 RH")):
+        fp = footprints[ref]
+        p1x, _ = _pad_center_mm(_pad_by_num(fp, "1"))
+        p2x, _ = _pad_center_mm(_pad_by_num(fp, "2"))
+        hdr_cx = (p1x + p2x) * 0.5
+
+        title_txt = pcbnew.PCB_TEXT(board)
+        title_txt.SetText(title)
+        title_txt.SetLayer(pcbnew.B_SilkS)
+        title_txt.SetMirrored(True)
+        title_txt.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(1.00), pcbnew.FromMM(1.00)))
+        title_txt.SetTextThickness(pcbnew.FromMM(0.18))
+        title_txt.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+        title_txt.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+        title_txt.SetPosition(
+            pcbnew.VECTOR2I(pcbnew.FromMM(hdr_cx), pcbnew.FromMM(18.60))
+        )
+        board.Add(title_txt)
+
+        # Anchor columns 0.45 mm outside the header B.SilkS outline bbox
+        if ref == "H601":
+            odd_x, odd_align = 4.45, pcbnew.GR_TEXT_H_ALIGN_LEFT
+            even_x, even_align = 10.80, pcbnew.GR_TEXT_H_ALIGN_RIGHT
+        else:
+            odd_x, odd_align = 128.90, pcbnew.GR_TEXT_H_ALIGN_LEFT
+            even_x, even_align = 135.25, pcbnew.GR_TEXT_H_ALIGN_RIGHT
+
+        pads = sorted(fp.Pads(), key=lambda p: int(p.GetNumber()))
+        for pad in pads:
+            net_name = pad.GetNetname().lstrip("/")
+            if not net_name or net_name.startswith("unconnected-"):
+                continue
+            pin_num = int(pad.GetNumber())
+            _, py = _pad_center_mm(pad)
+            tx, align = (
+                (odd_x, odd_align) if (pin_num % 2 == 1) else (even_x, even_align)
+            )
+
+            lbl = pcbnew.PCB_TEXT(board)
+            lbl.SetText(net_name)
+            lbl.SetLayer(pcbnew.B_SilkS)
+            lbl.SetMirrored(True)
+            lbl.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.80), pcbnew.FromMM(0.80)))
+            lbl.SetTextThickness(pcbnew.FromMM(0.15))
+            lbl.SetHorizJustify(align)
+            lbl.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+            lbl.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(tx), pcbnew.FromMM(py)))
+            board.Add(lbl)
+            count += 1
+    return count
+
+
 def _add_poly_track(
     board: pcbnew.BOARD,
     router: tpl.GridRouter,
@@ -1933,7 +2021,8 @@ def _annotate_silkscreen(
     """Apply Matte Black front-panel F.SilkS (or defer to panel_art SVGs), B.SilkS QR, and B.Fab notes."""
     # Hide all default Reference & Value fields on .Fab first
     for fp in footprints.values():
-        fab_layer = pcbnew.B_Fab if fp.IsFlipped() else pcbnew.F_Fab
+        is_bottom = fp.IsFlipped() or fp.GetReference() in ("H601", "H602")
+        fab_layer = pcbnew.B_Fab if is_bottom else pcbnew.F_Fab
         fp.Reference().SetLayer(fab_layer)
         fp.Reference().SetVisible(False)
         fp.Value().SetLayer(fab_layer)
@@ -2119,19 +2208,9 @@ def _annotate_silkscreen(
                 rotations=(0.0,),
             )
 
-    # 6. Underside B.SilkS: H602.21 LED_NOE pin label, board title, repo URL, and 5x5 mm JLCPCB QR placeholder
-    h602_21_x, h602_21_y = _pad_center_mm(_pad_by_num(footprints["H602"], "21"))
-    sa.place_board_label(
-        grid,
-        board,
-        1,
-        "LED_NOE",
-        target=(h602_21_x - 4.0, h602_21_y),
-        height=0.80,
-        thickness=0.15,
-        max_distance=3.0,
-        rotations=(0.0,),
-    )
+    # 6. Underside B.SilkS: H601/H602 header titles & all connected pin labels, board title, repo URL, and 5x5 mm JLCPCB QR placeholder
+    pin_lbl_count = _add_bottom_header_pin_labels(board, footprints)
+    print(f"  Added {pin_lbl_count} B.SilkS header pin labels on H601/H602", flush=True)
     sa.place_board_label(
         grid,
         board,
@@ -2291,6 +2370,7 @@ def build_board(
     )
     net_items, _ = tpl.assign_nets(board, footprints, nets)
     _verify_mechanical_geometry(footprints)
+    _move_headers_to_bottom(footprints)
 
     print(
         "Step 2/6: Pre-route CLK/+5V trunk, route signals around ENIG keepouts & pour GND...",
