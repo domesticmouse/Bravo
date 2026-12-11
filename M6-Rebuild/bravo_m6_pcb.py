@@ -209,8 +209,8 @@ def _board_placements() -> dict[str, tuple[float, float, float, bool]]:
         "C1": (17.50, 32.45, 180.0, False),
         "U3": (17.50, 39.50, 0.0, False),
         "C3": (17.50, 44.45, 180.0, False),
-        "U5": (17.50, 49.50, 0.0, False),
-        "C5": (17.50, 54.45, 180.0, False),
+        "U5": (17.50, 51.50, 0.0, False),
+        "C5": (17.50, 56.45, 180.0, False),
         "U7": (17.50, 63.50, 0.0, False),
         "C7": (17.50, 68.45, 180.0, False),
         # Right buffer column (X = 122.20 mm): U2, U4, U6, U8 (180 deg) + C10 + C2/C4/C6/C8
@@ -864,14 +864,47 @@ def _route_all_nets(
             _add_poly_track(board, router, 0, [(ux_p, uy_p), (vx, vy)], TRACK_WIDTH, ni)
             _add_router_via(board, router, vx, vy, ni)
             gap_x = round(hx + (1.27 if is_left_hdr else -1.27), 2)
-            _add_poly_track(
-                board,
-                router,
-                1,
-                [(hx, hy), (gap_x, gap_y), (lx, gap_y), (lx, vy), (vx, vy)],
-                TRACK_WIDTH,
-                ni,
-            )
+            if ic_ref == "U7" and nname == "HI":
+                # Exit H601.25 on B.Cu (clear of ADD9 on F.Cu at (7.62, 53.34)), hop to
+                # open F.Cu at (9.50, 53.34) to bridge over U5's B.Cu ES/#EO lanes
+                # (Y=53.125..53.775), then return to B.Cu at (12.50, 55.00) above MI.
+                up_vx, up_vy = 9.50, gap_y
+                dn_vx, dn_vy = 12.50, 55.00
+                _add_poly_track(
+                    board,
+                    router,
+                    1,
+                    [(hx, hy), (gap_x, gap_y), (up_vx, up_vy)],
+                    TRACK_WIDTH,
+                    ni,
+                )
+                _add_router_via(board, router, up_vx, up_vy, ni)
+                _add_poly_track(
+                    board,
+                    router,
+                    0,
+                    [(up_vx, up_vy), (dn_vx, up_vy), (dn_vx, dn_vy)],
+                    TRACK_WIDTH,
+                    ni,
+                )
+                _add_router_via(board, router, dn_vx, dn_vy, ni)
+                _add_poly_track(
+                    board,
+                    router,
+                    1,
+                    [(dn_vx, dn_vy), (lx, 55.31), (lx, vy), (vx, vy)],
+                    TRACK_WIDTH,
+                    ni,
+                )
+            else:
+                _add_poly_track(
+                    board,
+                    router,
+                    1,
+                    [(hx, hy), (gap_x, gap_y), (lx, gap_y), (lx, vy), (vx, vy)],
+                    TRACK_WIDTH,
+                    ni,
+                )
             pre_routed_nets.add(nname)
 
     # LH F.Cu: U1 (ADD0..ADD7, going UP from H601 even -> ADD0 stops first at leftmost 10.15)
@@ -1256,6 +1289,8 @@ def _route_all_nets(
         span = (max(xs) - min(xs)) + (max(ys) - min(ys))
         u5_u7_prio0 = {
             "BUF_CI",
+            "BUF_CO",
+            "BUF_TR",
             "BUF_RI",
             "BUF_N_RO",
             "BUF_N_AI",
@@ -1267,12 +1302,16 @@ def _route_all_nets(
             "BUF_N_IC",
         }
         u5_u7_bufs = {
-            "BUF_CO",
-            "BUF_TR",
             "BUF_ES",
             "BUF_N_EO",
             "BUF_HI",
             "BUF_MI",
+            "BUF_FLZ",
+            "BUF_FLN",
+            "BUF_FLC",
+            "BUF_CLK",
+            "BUF_B7",
+            "BUF_ADD1",
         }
         if nname in ("LED_NOE", "FLZ", "FLN", "FLC") or nname in u5_u7_prio0:
             prio = 0
@@ -1292,7 +1331,7 @@ def _route_all_nets(
     snap_via = bytearray(router.via_block)
 
     failed_nets: list[str] = []
-    max_attempts = 12
+    max_attempts = 16
     for attempt in range(max_attempts):
         if attempt > 0:
             # Restore board tracks and router occupancy to pre-signal snapshot
@@ -1307,7 +1346,7 @@ def _route_all_nets(
             others = [item for item in remaining_nets if item[2] not in failed_set]
             remaining_nets = promoted + others
             print(
-                f"  Retry pass {attempt + 1}/{max_attempts}: promoted {len(promoted)} failed net(s) to front...",
+                f"  Retry pass {attempt + 1}/{max_attempts}: promoted {len(promoted)} failed net(s) to front: {failed_nets}...",
                 flush=True,
             )
 
@@ -2808,8 +2847,8 @@ def _annotate_silkscreen(
             ref_f.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.80), pcbnew.FromMM(0.80)))
             ref_f.SetTextThickness(pcbnew.FromMM(0.15))
             ref_f.SetTextAngle(pcbnew.EDA_ANGLE(0.0, pcbnew.DEGREES_T))
-            ref_x = 21.15 if u_ref == "U5" else ux
-            ref_y = 45.00 if u_ref == "U5" else (uy - 4.55)
+            ref_x = ux
+            ref_y = uy - 4.55
             ref_f.SetPosition(
                 pcbnew.VECTOR2I(pcbnew.FromMM(ref_x), pcbnew.FromMM(ref_y))
             )
