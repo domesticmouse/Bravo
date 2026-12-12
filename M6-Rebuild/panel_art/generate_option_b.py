@@ -530,8 +530,8 @@ def build_mask_source(geom: dict[str, Any]) -> str:
         )
     )
 
-    # Bottom connectors + gold text inside white-framed ADDR 16B / uCODE 16B boxes
-    for bx, bw, lbl in ((83.2, 14.6, "ADDR 16B"), (99.4, 14.6, "uCODE 16B")):
+    # Bottom connectors + gold text inside white-framed ADDR 16 / CTRL 16 boxes
+    for bx, bw, lbl in ((83.2, 14.6, "ADDR 16"), (99.4, 14.6, "CTRL 16")):
         parts.append(line_el(bx + bw / 2, 80.5, bx + bw / 2, 81.50, FAB_MASK, 0.45))
         parts.append(
             text_el(

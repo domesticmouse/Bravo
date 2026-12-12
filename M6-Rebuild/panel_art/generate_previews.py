@@ -834,8 +834,8 @@ def render_option_b_gold_and_badge() -> list[str]:
         )
     )
 
-    # Bottom split: [ ADDR 16B ]   [ uCODE 16B ]
-    for bx, bw, lbl in ((83.2, 14.6, "ADDR 16B"), (99.4, 14.6, "uCODE 16B")):
+    # Bottom split: [ ADDR 16 ]   [ CTRL 16 ]
+    for bx, bw, lbl in ((83.2, 14.6, "ADDR 16"), (99.4, 14.6, "CTRL 16")):
         g.append(line(bx + bw / 2, 80.6, bx + bw / 2, 81.9, C_GOLD, 0.45))
         g.append(
             poly(
