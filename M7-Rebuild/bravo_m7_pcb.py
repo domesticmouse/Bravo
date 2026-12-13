@@ -1615,14 +1615,14 @@ def _pour_gnd_zones(
         for ax, ay, bx, by, hw, snc in all_segs:
             if (
                 snc != target_ncode
-                and _pt_seg_dist(vx, vy, ax, ay, bx, by) < vr + hw + CLEARANCE + 0.03
+                and _pt_seg_dist(vx, vy, ax, ay, bx, by) < vr + hw + CLEARANCE + 0.015
             ):
                 return False
         for ox, oy, orad, odr, onc in all_vias:
             d = math.hypot(vx - ox, vy - oy)
             if d < vdr + odr + 0.27:
                 return False
-            if onc != target_ncode and d < vr + orad + CLEARANCE + 0.03:
+            if onc != target_ncode and d < vr + orad + CLEARANCE + 0.015:
                 return False
         for px0, py0, px1, py1, dr, pnc, has_hole in pad_boxes:
             dx = max(0.0, px0 - vx, vx - px1)
@@ -1749,7 +1749,7 @@ def _pour_gnd_zones(
     live_polys = _main_connected_polys()
 
     void_vias = 0
-    for _pass in range(3):
+    for _pass in range(6):
         _set_gnd_island_mode("ISLAND_REMOVAL_MODE_NEVER")
         filler.Fill(board.Zones())
 
@@ -1762,7 +1762,7 @@ def _pour_gnd_zones(
             for i in range(ps.OutlineCount()):
                 ol = ps.Outline(i)
                 area_mm2 = ol.Area() / 1e12
-                if area_mm2 < 2.0 or area_mm2 >= 250.0:
+                if area_mm2 < 1.0 or area_mm2 >= 250.0:
                     continue
                 sub = pcbnew.SHAPE_POLY_SET()
                 sub.AddOutline(ol)
@@ -1790,9 +1790,9 @@ def _pour_gnd_zones(
                 min_sep = 4.5
                 placed_pts: list[tuple[float, float]] = []
 
-                # Collect DRC-safe interior candidates on a 0.50 mm grid (0.15 mm fallback),
+                # Collect DRC-safe interior candidates on a 0.50 mm grid (0.25 / 0.10 mm fallbacks),
                 # preferring points well inside both polygons and near the pocket centroid.
-                for step_mm in (0.50, 0.15):
+                for step_mm in (0.50, 0.25, 0.10):
                     if placed_pts:
                         break
                     gx0 = math.ceil(x0 / step_mm) * step_mm
@@ -2004,12 +2004,15 @@ def _route_all_nets(
     # Reserve B.Cu GND thermal heatsink pad directly under U1 QFN-64 & its 3x3 thermal via array,
     # plus a vertical B.Cu barrier from U1 south to the board edge (between #RO at x=69.75 and
     # MCU_UART_RX at x=71.25) so no B.Cu ring can seal U1 off from the main B.Cu GND plane.
+    # Also keep a narrow B.Cu GND feed corridor at x=84.50, y=50.5..54.5 so PathFinder routes
+    # /SPI_CS_AB clear of the lower-right U1 pocket, allowing main B.Cu GND to pour directly into it.
     u1_bx0, u1_by0, u1_bx1, u1_by1 = ux - 4.2, uy - 4.2, ux + 4.2, uy + 4.2
     u1_bs = (ux + 0.30, u1_by1, ux + 0.70, BOARD_MAIN_Y1 - 1.5)
     router.mark_static_rect(
         1, u1_bx0, u1_by0, u1_bx1, u1_by1, margin=0.25, block_via=False
     )
     router.mark_static_rect(1, *u1_bs, margin=0.0, block_via=False)
+    router.mark_static_rect(1, 84.35, 50.50, 84.85, 54.50, margin=0.0, block_via=False)
     for sref in ("U2", "U5", "U7", "U9"):
         sx = pcbnew.ToMM(footprints[sref].GetPosition().x)
         sy = pcbnew.ToMM(footprints[sref].GetPosition().y)
