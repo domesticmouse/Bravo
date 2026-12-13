@@ -22,6 +22,8 @@ File issues only into the user's own repo. Never file into `mattpocock/skills` (
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_
 
+**Target repository:** Always open pull requests against `domesticmouse/Bravo` using `gh pr create --repo domesticmouse/Bravo ...` — never against upstream (`config101/Bravo`). This is enforced by `.agents/hooks/block-upstream-pr-push.py`.
+
 When set to `yes`, PRs run through the same labels and states as issues, using the `gh pr` equivalents:
 
 - **Read a PR**: `gh pr view <number>`, then `gh pr view <number> --comments` (off a TTY, `--comments` prints only the comments, not the body), and `gh pr diff <number>` for the diff.

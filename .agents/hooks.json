@@ -12,5 +12,19 @@
         ]
       }
     ]
+  },
+  "block-upstream-pr-push": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/block-upstream-pr-push.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }
