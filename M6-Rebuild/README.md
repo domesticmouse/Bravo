@@ -82,6 +82,8 @@ Before submitting a JLCPCB PCBA order, visually verify Pin-1 / cathode orientati
 - `C965817` (`D47–D63` — Blue 0805 LEDs)
 - `C34499` (`D64` — White 0805 LED)
 
+For the complete combined **M6 + M7 PCB/PCBA ordering, LCSC THT parts ordering, and bench bringup checklist**, see [`../docs/plans/m6-m7-ordering-and-bringup-todo.md`](../docs/plans/m6-m7-ordering-and-bringup-todo.md).
+
 ---
 
 ## Build & Verification Process

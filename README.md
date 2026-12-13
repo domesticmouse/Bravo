@@ -44,10 +44,17 @@ Before ordering parts or assembling the boards from [Bravo_V1.0_BOM.xlsx](Bravo-
   - **Simple board bodges:** Tie floating inputs `D0–D3` (pins 3–6) to GND on M5 `U501` (`74HC161`), and add a `100 nF` bypass capacitor across pins 16–32 on the underside of Flash Programmer `U3`.
   - **Power & clock safety:** Never plug USB into both M4 (FTDI) and M7 (Arduino Mega) simultaneously; remove M1 jumper `J101` whenever an Arduino sketch drives `CLK`; and configure `#RST` (D21) as open-drain in Mega sketches so pressing reset does not short D21 to GND.
 
+## Bravo M6 Rebuild
+
+A clean-sheet, JLCPCB-ready 2-layer buffered SMD LED display board (`M6 // DISPLAY`) with 8× `SN74AHCT541PWR` octal drivers, 64× `0805` LEDs, Brutalist Matte Black + ENIG Gold front-panel artwork, and `RH.21` (`LED_NOE`) PWM dimming support lives in `M6-Rebuild/` (leaving `Bravo-V1.0/` untouched):
+
+- **Hardware, JLCPCB ENIG PCBA package & 3D renders:** [`M6-Rebuild/README.md`](M6-Rebuild/README.md)
+
 ## Bravo M7 Rebuild
 
 A clean-sheet, JLCPCB-ready 2-layer rebuild of the **Bravo M7** stack controller powered by a 5 V-native **Puya PY32F071R1BU6TR** (QFN-64) MCU, dual **MCP23S17T-E/SS** `SPI2` I/O expanders, integrated **SL2.1A** USB 2.0 hub + **CH340N** USB-UART bridge, and automatic **TPS2116** power-path multiplexing lives in `M7-Rebuild/` (leaving `Bravo-V1.0/` untouched):
 
 - **Hardware, JLCPCB Standard PCBA package & 3D renders:** [`M7-Rebuild/README.md`](M7-Rebuild/README.md)
 - **Firmware BSP (`bravo_m7`), `BravoM7.h` library & 10 ported Bravo sketches:** [`M7-Rebuild/software/README.md`](M7-Rebuild/software/README.md)
+- **Combined M6 + M7 PCB ordering, THT parts & bringup TODOs:** [`docs/plans/m6-m7-ordering-and-bringup-todo.md`](docs/plans/m6-m7-ordering-and-bringup-todo.md)
 - **Underside LiPo battery feasibility & JLCPCB/LCSC cost research:** [`docs/research/m7-underside-lipo-battery.md`](docs/research/m7-underside-lipo-battery.md)
