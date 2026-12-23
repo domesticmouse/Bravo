@@ -7,13 +7,6 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "chief-of-staff": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "a429ec90dfd59d2fc00d1d6ebae34a315068856b5b4b64a9e2f6a1c9c86e7e0f",
-      "skillPath": "skills/in-progress/chief-of-staff/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
     "claude-handoff": {
       "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
       "computedHash": "e903af941877ac195671a1eff550ba42266f5f5a4028ebeae4cd1fec82b88dd4",
@@ -22,8 +15,8 @@
       "sourceType": "github"
     },
     "code-review": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "0754aabfc90c431bd4c6136283c4f950deaec881673747d2e4ea01c5d6081e39",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "1bcd7a01fbe7aac807def8ae9248b2c30ee8ccf0c4b66971de1b2f44eb8fcd9f",
       "skillPath": "skills/engineering/code-review/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
@@ -36,9 +29,9 @@
       "sourceType": "github"
     },
     "describe-schematic-pdf": {
-      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
-      "computedHash": "f17dab0297c6e8f547f0c5d472e4c4d7302ed921b0aa4ff7ede0dff3fe5b3ed1",
-      "skillPath": "packs/hardware/describe-schematic-pdf/SKILL.md",
+      "commit": "10a5cc3f2794878997426825764b2b044ca16476",
+      "computedHash": "44339a49971dd66a395c17e7080c68d77979fa194f7d66c2b792a9c57100addb",
+      "skillPath": "packs/hardware/skills/describe-schematic-pdf/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
@@ -57,23 +50,23 @@
       "sourceType": "github"
     },
     "eurorack-brutalist-panel": {
-      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
-      "computedHash": "5753e6375b6cbb1107ef9204a8598969dc1b847d312265a7571df347bfd360cc",
-      "skillPath": "packs/hardware/eurorack-brutalist-panel/SKILL.md",
+      "commit": "10a5cc3f2794878997426825764b2b044ca16476",
+      "computedHash": "69104965633e7826f67786fa5ae3c8c1e35e71ce76f1a0808749971bf3c9d000",
+      "skillPath": "packs/hardware/skills/eurorack-brutalist-panel/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
     "eurorack-panel": {
-      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
-      "computedHash": "c9782f2356f90efdd3c3ee5afbf27b145443e6f2cd526a28fed8481ab0770eb7",
-      "skillPath": "packs/hardware/eurorack-panel/SKILL.md",
+      "commit": "10a5cc3f2794878997426825764b2b044ca16476",
+      "computedHash": "fc99767e08886ace559f66aacb438281a1c0940772b147c14c4e35becd46c0d8",
+      "skillPath": "packs/hardware/skills/eurorack-panel/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
     "extract-pdf-schematic": {
-      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
-      "computedHash": "0914e8dcff781dece180c74ba519ba8b12efef9d23b330981de24230be904b0f",
-      "skillPath": "packs/hardware/extract-pdf-schematic/SKILL.md",
+      "commit": "10a5cc3f2794878997426825764b2b044ca16476",
+      "computedHash": "606be4e8bcccfa368b47a856db0f49ea065e9d27074c9a1f740ebd8505837e29",
+      "skillPath": "packs/hardware/skills/extract-pdf-schematic/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
@@ -113,8 +106,8 @@
       "sourceType": "github"
     },
     "implement": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "317f803d6c930c75f90f332c17fa841f6484b1b4e7b533c3a18bb04e4ce488bc",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "abe188a500831f368a485445255512b072da7c136d9be3ff3bc20c23b6109ee8",
       "skillPath": "skills/engineering/implement/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
@@ -127,30 +120,30 @@
       "sourceType": "github"
     },
     "improve-codebase-architecture": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "5d69191136d3a0d622ff3a4a07dfa96ec286326380946b8a5e335d5cb6f6b8bc",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "ba3c687d1f7e318ce14494332edac52d2ee8acc79ed5026b2772ee2fbc4212d3",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "kicad-pcbnew-layout": {
-      "commit": "dddc3b2c93af88a11efd0fe4eb9a6eedcc54e6eb",
-      "computedHash": "e855634f246d3866cec1018496834ca7aab6d26c0d275a27db78a40880ef4fbc",
-      "skillPath": "packs/hardware/kicad-pcbnew-layout/SKILL.md",
+      "commit": "10a5cc3f2794878997426825764b2b044ca16476",
+      "computedHash": "9b7b31b108de157d398a9a5da57fc822236fce67076bb184333145f9ea678695",
+      "skillPath": "packs/hardware/skills/kicad-pcbnew-layout/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
     "kicad-schematic-layout": {
-      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
-      "computedHash": "b4495ffcd7fb7f63c41142a1f3b2b1c96d3b3d4249c099a075d9ba3d213025d4",
-      "skillPath": "packs/hardware/kicad-schematic-layout/SKILL.md",
+      "commit": "10a5cc3f2794878997426825764b2b044ca16476",
+      "computedHash": "da97b3f5cb9a9886574e3b7a698da9d277c8178bfc1af2d1a9dbe4bfb61391b0",
+      "skillPath": "packs/hardware/skills/kicad-schematic-layout/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
     "kicad-silkscreen-markup": {
-      "commit": "dddc3b2c93af88a11efd0fe4eb9a6eedcc54e6eb",
-      "computedHash": "9f1722628aa571aa4c6235c0ecbb84f58ea43ae4f76b751fe85e45cb7a5af91e",
-      "skillPath": "packs/hardware/kicad-silkscreen-markup/SKILL.md",
+      "commit": "10a5cc3f2794878997426825764b2b044ca16476",
+      "computedHash": "9c37dba2a0bc2d3ab56a8bde11a50e5e76a4abe704ed3836281f1fa323e5c1f4",
+      "skillPath": "packs/hardware/skills/kicad-silkscreen-markup/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
@@ -190,8 +183,8 @@
       "sourceType": "github"
     },
     "rename-tab": {
-      "commit": "4b5ee3ac36e5c4e904535c25f70c3532da725731",
-      "computedHash": "6615c4cc4143708892084b2f1b0928daca9ed34618416d47ce30eeb66ff8f194",
+      "commit": "10a5cc3f2794878997426825764b2b044ca16476",
+      "computedHash": "8a8efbf9082695785901bd747a38fb12fa3e17260961d74da2bcb4e1dddb8d93",
       "skillPath": "skills/rename-tab/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
@@ -218,16 +211,9 @@
       "sourceType": "github"
     },
     "setup-matt-pocock-skills": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "753a3b872e236163943fee66ca797cd74cd98539904da1db5e544c8c25a57f07",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "9374516d587925001361f819bf849fbd023255deaf8b0b33d1e26fc2f1b50d05",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "setup-pre-commit": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "98523a8db5977c41a095834df8697123bb845ff6ddbb9500733b161f11441a37",
-      "skillPath": "skills/misc/setup-pre-commit/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
@@ -239,9 +225,9 @@
       "sourceType": "github"
     },
     "skidl": {
-      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
-      "computedHash": "6f8ea70377319347acb5118d9b0afef7f45bf4eb26588ff903e70ca48c0a75ab",
-      "skillPath": "packs/hardware/skidl/SKILL.md",
+      "commit": "10a5cc3f2794878997426825764b2b044ca16476",
+      "computedHash": "5d6f4d6e7b3d4c605350295796475f1c9484632551c70a20900fee95d85a2bbe",
+      "skillPath": "packs/hardware/skills/skidl/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
@@ -253,15 +239,15 @@
       "sourceType": "github"
     },
     "tdd": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "bffd3030bb0bf970d839dbff3e643492a45932d2a33e61edc8f193f4f69159a1",
       "skillPath": "skills/engineering/tdd/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "teach": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "e890d5ada762a45cace2d5027809195e20c9df8f8e64db86835d1b913706478b",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "6bc7be78af568fde6118b80731e3499ce6a7ee031ecb8c135218dbb26406dee0",
       "skillPath": "skills/productivity/teach/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
@@ -302,15 +288,15 @@
       "sourceType": "github"
     },
     "wayfinder": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "1759f6f809537f973152b04fef4f4391fae0cf488051426af68c247e1a7f3e11",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "06a01b840b54691c52a158e4f6da070eb7442743c6c7bb202ad39b5ccf312c10",
       "skillPath": "skills/engineering/wayfinder/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "wizard": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "08ebb4c1058bfc03cf75cce43c11291868d73c2b2371eaebed219d8ce45acd57",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "54d1fd71fbe6492a4c9ad929804cbccb4ba26564229b47d5b29e321513aced41",
       "skillPath": "skills/engineering/wizard/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"

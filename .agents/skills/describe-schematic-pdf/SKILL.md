@@ -10,44 +10,40 @@ description: >-
 
 # Describe Schematic PDF
 
-Extract a complete, rebuild-ready Markdown circuit specification from a vector schematic PDF using [render_schematic_tiles.py](./scripts/render_schematic_tiles.py) for high-resolution visual inspection and [verify_circuit_md.baml](./scripts/verify_circuit_md/baml_src/verify_circuit_md.baml) for BOM/netlist verification. Follow the exact output schema in [references/markdown-spec-format.md](./references/markdown-spec-format.md).
+Extract a complete, rebuild-ready Markdown circuit specification from a vector schematic PDF using [render_schematic_tiles.py](./scripts/render_schematic_tiles.py) for high-resolution visual inspection and [verify_circuit_md.py](./scripts/verify_circuit_md.py) for BOM/netlist verification. Follow the exact output schema in [references/markdown-spec-format.md](./references/markdown-spec-format.md).
 
-## Prerequisites
+## Prerequisites & Tool Audit
 
-- **Tile & crop renderer (`render_schematic_tiles.py`)**: Requires macOS with Xcode Command Line Tools (`swift` / `PDFKit` / `CoreGraphics`).
-- **BOM/netlist validator (`scripts/verify_circuit_md`)**: Cross-platform BAML CLI helper (tested with `baml-cli 0.27.0`). Confirm `baml` is installed before running Step 6:
-  ```bash
-  baml --version
-  ```
-  If `baml --version` fails with a sandbox or `~/.baml` permission error (or `command not found` due to a sandboxed `$HOME` path), retry with `BypassSandbox: true` before concluding `baml` is missing.
+Before running any step, audit that `python3` and `swift` (macOS Xcode Command Line Tools) are installed and on `PATH`:
 
-  If `baml` is missing, guide the user to install it per the [BAML Quickstart](https://boundaryml.com/quickstart) using the command for their OS, then re-run `baml --version`:
-  - **macOS / Linux (Homebrew)**: `brew install baml`
-  - **macOS / Linux (install script)**: `curl -fsSL https://pkg.boundaryml.com/install.sh | sh -s`
-  - **Arch Linux**: `yay -S baml-bin`
-  - **Windows (PowerShell)**: `irm https://pkg.boundaryml.com/install.ps1 | iex`
+```bash
+python3 --version
+xcode-select -p && swift --version
+```
 
-  **Sandbox & first-run note**: The first `baml` invocation downloads the toolchain into `~/.baml/` (requiring network access), and every run reads `~/.baml/state.toml`. Run with `BypassSandbox: true` if `~/.baml` is sandbox-restricted.
+- **Python 3 (`python3`)**: `brew install python` (macOS). Used by both `render_schematic_tiles.py` and `verify_circuit_md.py` (standard library only). Ensure Homebrew is initialized in `~/.zshrc` (`eval "$(/opt/homebrew/bin/brew shellenv)"`) and reload with `source ~/.zshrc`.
+- **Tile & crop renderer (`render_schematic_tiles.py` — macOS only)**: Requires Xcode Command Line Tools (`swift` / `PDFKit` / `CoreGraphics`). If missing, guide the user to run `xcode-select --install` and confirm `swift --version`.
 
 ## Steps
 
 1. **Render overlapping high-resolution tiles**
+   Run [render_schematic_tiles.py](./scripts/render_schematic_tiles.py) from this skill's directory (`<skill-dir>` — e.g., `.agents/skills/describe-schematic-pdf` in a workspace install or `<plugin-dir>/skills/describe-schematic-pdf` in an Antigravity plugin install):
    ```bash
-   python3 .agents/skills/describe-schematic-pdf/scripts/render_schematic_tiles.py tile <schematic.pdf> --out-dir /tmp/schematic_tiles
+   python3 <skill-dir>/scripts/render_schematic_tiles.py tile <schematic.pdf> --out-dir /tmp/schematic_tiles
    ```
    Defaults: `--cols 3 --rows 2 --scale 4.5 --overlap 35 --page 1`. The command prints JSON containing `page_size` and each tile's `pdf_rect` (`[x, y, w, h]` in upright bottom-left PDF coordinates), which you can use to derive `--rect` in Step 2. Inspect every rendered tile visually (e.g., with `read_file`). Done when every region of the sheet—including the title block, schematic notes, power supply, and any board-to-board headers—has been read at tile resolution. (If the schematic sits sideways or with footers inside a multi-page manual, use `extract-pdf-schematic` first to extract a clean, upright single-page PDF.)
 
 2. **Zoom-verify dense or ambiguous regions**
    Whenever diode orientations (bridges, power Schottkys, clamping pairs), transistor emitter arrows, potentiometer `CW`/`CCW` markings, wire junctions vs crossings, or packed IC pins are uncertain, crop that region in upright PDF coordinates (origin bottom-left, matching `tile` JSON's `page_size` and `pdf_rect`) at `12x`:
    ```bash
-   python3 .agents/skills/describe-schematic-pdf/scripts/render_schematic_tiles.py crop <schematic.pdf> --rect <x,y,w,h> --output /tmp/schematic_tiles/zoom.png --scale 12.0
+   python3 <skill-dir>/scripts/render_schematic_tiles.py crop <schematic.pdf> --rect <x,y,w,h> --output /tmp/schematic_tiles/zoom.png --scale 12.0
    ```
    Inspect `/tmp/schematic_tiles/zoom.png` visually. Done when zero symbols, values, or junctions are guessed.
 
 3. **Cross-check an accompanying manual (when present)**
    If a build manual PDF exists in the repo, search it for BOM counts, alternate values, or calibration trimmers:
    ```bash
-   python3 .agents/skills/describe-schematic-pdf/scripts/render_schematic_tiles.py search-manual <manual.pdf> <term1> [term2 ...]
+   python3 <skill-dir>/scripts/render_schematic_tiles.py search-manual <manual.pdf> <term1> [term2 ...]
    ```
    Treat the schematic PDF as ground truth for pinouts, errata callouts, and revisions; record any manual-specific calibration notes or BOM clarifications in `Metadata` and `Functional Circuit Blocks`.
 
@@ -60,7 +56,7 @@ Extract a complete, rebuild-ready Markdown circuit specification from a vector s
 6. **Verify BOM/netlist parity and clean up**
    Run the automated validator and fix every reported error until it exits `0` with `Errors=0`:
    ```bash
-   baml run --project-dir .agents/skills/describe-schematic-pdf/scripts/verify_circuit_md -- <out.md> [--readme README.md]
+   python3 <skill-dir>/scripts/verify_circuit_md.py <out.md> [--readme README.md]
    ```
    Remove temporary tiles once verified:
    ```bash
